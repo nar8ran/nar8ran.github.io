@@ -974,7 +974,7 @@ textarea.field {
 .hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 2000 / 1413; /* 画像の比率のまま全体を見せる */
+  min-height: 52vh;
   overflow: hidden;
   background: linear-gradient(
     120deg,
@@ -993,10 +993,10 @@ textarea.field {
   .hero {
     /* 画像の比率のまま、画面の幅にも高さにも収まるサイズにする */
     flex: 0 1 auto;
-    width: min(calc(100% - 15rem), calc(100vh * 2000 / 1413));
+    width: min(calc(100% - 15rem), calc(100vh * 1337 / 841));
     height: auto;
     min-height: 0;
-    aspect-ratio: 2000 / 1413;
+    aspect-ratio: 1337 / 841;
   }
 }
 @keyframes heroFlow {
@@ -1071,24 +1071,8 @@ textarea.field {
   to { transform: translateX(-50%); }
 }
 
-/* メインビジュアル全体がクリックできるリンク */
-.hero__link {
-  position: absolute;
-  inset: 0;
-  display: block;
-  cursor: pointer;
-}
-.hero__link:focus-visible {
-  outline: 3px solid var(--blush-deep);
-  outline-offset: -3px;
-}
-.hero__link:hover .hero__art {
-  transform: scale(1.02);
-}
-
-/* メインビジュアル（余白なしでぴったり） */
+/* メインビジュアル（余白なしでぴったり・動かさない） */
 .hero__art {
-  transition: transform 0.5s ease;
   position: absolute;
   inset: 0;
   width: 100%;
